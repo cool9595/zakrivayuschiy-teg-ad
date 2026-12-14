@@ -98,3 +98,10 @@ class PageTests(unittest.TestCase):
         expect(link).to_be_in_viewport()
         self.page.keyboard.press('Enter')
         expect(self.page.locator('main')).to_be_focused()
+
+    def test_readable_without_scripts(self):
+        page = self.browser.new_page(java_script_enabled=False)
+        self.addCleanup(page.close)
+        page.goto(self.url)
+        expect(page.locator('main h2').first).to_be_visible()
+        self.assertGreater(len(page.locator('main').inner_text()), 300)
