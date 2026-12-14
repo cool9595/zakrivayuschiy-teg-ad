@@ -60,3 +60,11 @@ class PageTests(unittest.TestCase):
             self.assertTrue((image.get_attribute('alt') or '').strip())
             image.evaluate('img => img.decode()')
             self.assertGreater(image.evaluate('img => img.naturalWidth'), 0)
+
+    def test_fonts(self):
+        faces = self.page.evaluate("""async () => {
+            await document.fonts.ready;
+            return Array.from(document.fonts, f => [f.family, f.status]);
+        }""")
+        self.assertTrue(any(status == 'loaded' for _, status in faces), faces)
+        self.assertFalse([family for family, status in faces if status == 'error'])
