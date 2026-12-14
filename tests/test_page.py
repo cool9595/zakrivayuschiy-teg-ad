@@ -40,3 +40,14 @@ class PageTests(unittest.TestCase):
         expect(self.page.locator('html')).to_have_attribute('lang', 'ru')
         expect(self.page.locator('h1')).to_be_visible()
         expect(self.page.get_by_role('main')).to_be_visible()
+
+    def test_responsive_layout(self):
+        for width in (375, 600, 767, 768, 1023, 1024, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({'width': width, 'height': 850})
+                self.page.evaluate('document.fonts.ready')
+                self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), width)
+                box = self.page.locator('main').bounding_box()
+                self.assertGreater(box['width'], 0)
+                self.assertGreaterEqual(box['x'], -1)
+                self.assertLessEqual(box['x'] + box['width'], width + 1)
