@@ -89,3 +89,12 @@ class PageTests(unittest.TestCase):
             self.page.keyboard.press(key)
             expect(dialog).not_to_be_visible()
             expect(trigger).to_be_focused()
+
+    def test_skip_to_content(self):
+        self.page.keyboard.press('Tab')
+        link = self.page.locator('a[href="#main-content"]')
+        self.assertEqual(link.count(), 1)
+        expect(link).to_be_focused()
+        expect(link).to_be_in_viewport()
+        self.page.keyboard.press('Enter')
+        expect(self.page.locator('main')).to_be_focused()

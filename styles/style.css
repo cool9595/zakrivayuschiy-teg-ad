@@ -297,3 +297,18 @@
     padding-inline: 38px;
   }
 }
+
+.skip-link {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 100;
+  padding: 0.75rem;
+  color: CanvasText;
+  background: Canvas;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid currentColor;
+}
