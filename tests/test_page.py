@@ -51,3 +51,12 @@ class PageTests(unittest.TestCase):
                 self.assertGreater(box['width'], 0)
                 self.assertGreaterEqual(box['x'], -1)
                 self.assertLessEqual(box['x'] + box['width'], width + 1)
+
+    def test_images(self):
+        images = self.page.locator('main img')
+        expect(images).to_have_count(8)
+        for image in images.all():
+            image.scroll_into_view_if_needed()
+            self.assertTrue((image.get_attribute('alt') or '').strip())
+            image.evaluate('img => img.decode()')
+            self.assertGreater(image.evaluate('img => img.naturalWidth'), 0)
