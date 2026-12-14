@@ -68,3 +68,14 @@ class PageTests(unittest.TestCase):
         }""")
         self.assertTrue(any(status == 'loaded' for _, status in faces), faces)
         self.assertFalse([family for family, status in faces if status == 'error'])
+
+    def test_likes_are_independent(self):
+        icons = self.page.locator('.card__icon-button')
+        button = self.page.locator('.card__like-button').first
+        icons.first.click()
+        expect(button).to_have_text('Unlike')
+        expect(icons.first).to_have_attribute('aria-pressed', 'true')
+        expect(icons.nth(1)).to_have_attribute('aria-pressed', 'false')
+        button.click()
+        expect(button).to_have_text('Like')
+        expect(icons.first).to_have_attribute('aria-pressed', 'false')
