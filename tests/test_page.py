@@ -79,3 +79,13 @@ class PageTests(unittest.TestCase):
         button.click()
         expect(button).to_have_text('Like')
         expect(icons.first).to_have_attribute('aria-pressed', 'false')
+
+    def test_dialog_keyboard(self):
+        trigger = self.page.locator('.save-button')
+        dialog = self.page.locator('dialog')
+        for key in ('Escape', 'Enter'):
+            trigger.press('Enter')
+            expect(dialog).to_be_visible()
+            self.page.keyboard.press(key)
+            expect(dialog).not_to_be_visible()
+            expect(trigger).to_be_focused()
